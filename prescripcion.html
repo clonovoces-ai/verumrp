@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Prescripción</title>
+<style>
+body { -webkit-font-smoothing: antialiased; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; margin: 0px; }
+code { font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace; }
+.kbLEgr { display: flex; flex-direction: column; -webkit-box-align: center; align-items: center; gap: 15px; width: 100%; border-bottom: 1px solid rgb(204, 204, 204); padding-bottom: 10px; margin-bottom: 10px; }
+.kbLEgr .DataRecipe { display: flex; flex-direction: row; -webkit-box-pack: justify; justify-content: space-between; -webkit-box-align: center; align-items: center; padding: 0px; gap: 15px; width: 100%; }
+.kbLEgr .DataRecipe .DataRecipeVerificacion { display: flex; flex-direction: row; -webkit-box-pack: end; justify-content: flex-end; padding: 5px; gap: 5px; -webkit-box-align: center; align-items: center; }
+.kbLEgr .DataRecipeCenter { display: flex; -webkit-box-pack: justify; justify-content: space-between; text-align: center; width: 100%; margin-top: -10px; }
+.kbLEgr p { font-family: Montserrat; font-style: normal; font-weight: 500; font-size: 13.6px; color: rgb(38, 38, 38); }
+.kbLEgr .Title { font-weight: 900; letter-spacing: 2px; }
+.kbLEgr .Tag { font-weight: 700; }
+.QYcNE { display: flex; flex-direction: column; -webkit-box-align: center; align-items: center; gap: 5px; width: 100%; border-bottom: 1px solid rgb(204, 204, 204); padding-bottom: 10px; margin-bottom: 10px; }
+.QYcNE p { font-family: Montserrat; font-style: normal; font-weight: 500; font-size: 13.6px; color: rgb(38, 38, 38); }
+.QYcNE .Title { font-weight: 700; letter-spacing: 1px; }
+.QYcNE .Tag { font-weight: 700; }
+.QYcNE .MedicamentoContent { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 12px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto { display: flex; flex-direction: column; width: 100%; gap: 10px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .LineaHeader { background: rgb(239, 239, 239); width: 100%; padding: 3px 10px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .LineaHeader .Subtitle { font-weight: 600; letter-spacing: 0.5px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .LineaDescripcion { width: 100%; padding: 2px 15px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .GroupLineaDescripcion { display: flex; flex-direction: row; align-items: flex-start; gap: 5px; width: 100%; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .BodyMed { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; width: 100%; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .BarStatus { display: flex; flex-direction: column; align-items: flex-end; width: 100%; -webkit-box-pack: center; justify-content: center; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .BarStatus .Status { display: flex; flex-direction: row; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; gap: 5px; }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .BarStatus .Status p { font-family: Montserrat; font-style: normal; font-weight: 500; font-size: 12.6px; color: rgb(38, 38, 38); }
+.QYcNE .MedicamentoContent .MedicamentoPrescipto .BarStatus .Status .Indicador { width: 10px; height: 10px; border-radius: 20px; }
+.cboGRx { display: flex; flex-direction: row; align-items: flex-start; gap: 5px; width: 100%; border-bottom: 1px solid rgb(204, 204, 204); -webkit-box-pack: justify; justify-content: space-between; padding-bottom: 10px; margin-bottom: 10px; }
+@media (max-width: 768px) {
+  .cboGRx { flex-direction: column; gap: 10px; }
+}
+.cboGRx p { font-family: Montserrat; font-style: normal; font-weight: 500; font-size: 13.6px; color: rgb(38, 38, 38); }
+.cboGRx .Title { font-weight: 900; letter-spacing: 2px; }
+.cboGRx .Tag { font-weight: 700; }
+.gSIHaJ { display: flex; flex-direction: row; align-items: flex-start; gap: 5px; width: 100%; border-bottom: 1px solid rgb(204, 204, 204); -webkit-box-pack: justify; justify-content: space-between; padding-bottom: 10px; margin-bottom: 10px; }
+@media (max-width: 768px) {
+  .gSIHaJ { flex-direction: column; gap: 10px; }
+}
+.gSIHaJ p { font-family: Montserrat; font-style: normal; font-weight: 500; font-size: 13.6px; color: rgb(38, 38, 38); }
+.gSIHaJ .Title { font-weight: 900; letter-spacing: 2px; }
+.gSIHaJ .Tag { font-weight: 700; }
+.JRZNK { display: flex; flex-direction: column; padding: 10px; gap: 10px; border: 1px solid rgb(204, 204, 204); border-radius: 10px; margin: 5px 20%; }
+@media (max-width: 768px) {
+  .JRZNK { margin: 5px; }
+}
+.JRZNK .ContainerProgress { display: flex; flex-direction: column; width: 100%; height: 100%; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; }
+html { -webkit-font-smoothing: antialiased; box-sizing: border-box; text-size-adjust: 100%; }
+*, ::before, ::after { box-sizing: inherit; }
+strong, b { font-weight: 700; }
+body { margin: 0px; color: rgb(18, 24, 40); font-size: 1rem; font-weight: 400; line-height: 1.5; font-family: Poppins, sans-serif; background-color: rgb(249, 250, 252); }
+@media print {
+  body { background-color: rgb(255, 255, 255); }
+}
+body::backdrop { background-color: rgb(249, 250, 252); }
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+html { -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100%; width: 100%; }
+body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 100%; width: 100%; }
+#__next { display: flex; flex: 1 1 auto; flex-direction: column; height: 100%; width: 100%; }
+.css-nyuejd { display: inline-block; color: rgb(0, 91, 154); animation: 1.4s linear 0s infinite normal none running animation-61bdi0; }
+@-webkit-keyframes animation-61bdi0 { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes animation-61bdi0 { 
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.css-13o7eu2 { display: block; }
+.css-14891ef { stroke: currentcolor; stroke-dasharray: 80px, 200px; stroke-dashoffset: 0; animation: 1.4s ease-in-out 0s infinite normal none running animation-1p2h4ri; }
+@-webkit-keyframes animation-1p2h4ri { 
+  0% { stroke-dasharray: 1px, 200px; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -15px; }
+  100% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -125px; }
+}
+@keyframes animation-1p2h4ri { 
+  0% { stroke-dasharray: 1px, 200px; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -15px; }
+  100% { stroke-dasharray: 100px, 200px; stroke-dashoffset: -125px; }
+}
+.css-1de9aa0 { text-align: center; flex: 0 0 auto; font-size: 1.5rem; padding: 8px; border-radius: 50%; overflow: visible; color: rgb(107, 114, 128); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.css-1de9aa0:hover { background-color: rgba(107, 114, 128, 0.04); }
+@media (hover: none) {
+  .css-1de9aa0:hover { background-color: transparent; }
+}
+.css-1de9aa0.Mui-disabled { background-color: transparent; color: rgba(55, 65, 81, 0.26); }
+.css-7hs5rr { display: inline-flex; -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center; position: relative; box-sizing: border-box; -webkit-tap-highlight-color: transparent; background-color: transparent; outline: 0px; border: 0px; margin: 0px; cursor: pointer; user-select: none; vertical-align: middle; appearance: none; text-decoration: none; text-align: center; flex: 0 0 auto; font-size: 1.5rem; padding: 8px; border-radius: 50%; overflow: visible; color: rgb(107, 114, 128); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+.css-7hs5rr.Mui-disabled { pointer-events: none; cursor: default; }
+@media print {
+  .css-7hs5rr { print-color-adjust: exact; }
+}
+.css-7hs5rr:hover { background-color: rgba(107, 114, 128, 0.04); }
+@media (hover: none) {
+  .css-7hs5rr:hover { background-color: transparent; }
+}
+.css-7hs5rr.Mui-disabled { background-color: transparent; color: rgba(55, 65, 81, 0.26); }
+.css-14h0jh8 { user-select: none; width: 1em; height: 1em; display: inline-block; fill: currentcolor; flex-shrink: 0; transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1); font-size: 1.5rem; color: black; }
+.css-1m7e2fg { user-select: none; width: 1em; height: 1em; display: inline-block; fill: currentcolor; flex-shrink: 0; transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1); font-size: 1.5rem; color: rgb(24, 193, 1); }
+.css-a3xyjy { z-index: 1200; }
+</style>
+</head>
+<body>
+<div id="root"><div class="app"><div class="MuiBox-root css-0"><div class="sc-eDvSVe JRZNK"><div class="sc-bcXHqe kbLEgr"><p class="Title">Prescripción</p><div class="DataRecipe"><p><span class="Tag">Emisor:</span> RCTA</p><div class="DataRecipeVerificacion"><button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-7hs5rr" tabindex="0" type="button"><svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-14h0jh8" data-testid="ShareIcon" focusable="false" viewbox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"></path></svg></button><p><span class="Tag">Verificación:</span> </p><svg aria-hidden="true" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1m7e2fg" data-testid="CheckCircleIcon" focusable="false" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></div></div><div class="DataRecipe"><p><span class="Tag">Nro. Orden:</span> 9600020752548</p><p> <span class="Tag">Vigencia desde:</span> 15/12/2026</p></div><div class="DataRecipe"><p><span class="Tag">Estado:</span> OK</p><p> <span class="Tag">Creada:</span> 15/12/2026</p></div></div><div class="sc-dkrFOg cboGRx"><div class="DataMedico"><p><span class="Tag">Médico:</span> Federico Rebok</p><p><span class="Tag">Matrícula:</span> MN 107008 </p><p><span class="Tag">Profesión:</span> Médico</p><p><span class="Tag">Especialidad:</span> PSIQUIATRIA, LEGISTA</p><p><span class="Tag">Código REFEPS:</span> 541026293955</p><p><span class="Tag">Lugar de atención:</span> +5491144393921</p></div></div><div class="sc-hLBbgP gSIHaJ"><div class="DataPaciente"><p><span class="Tag">Paciente:</span> MRABA10112002 </p><p><span class="Tag">DNI:</span> 44484040</p><p><span class="Tag">CUIL:</span> 20444840405</p><p><span class="Tag">Nro. Afiliado:</span> 20444840405</p><p><span class="Tag">Financiador:</span> Cobertura pública exclusiva / Particulares</p><p><span class="Tag">Plan:</span> No posee</p></div><div class="DataInRecipe"><p><span class="Tag">Código CIE-10 / Diagnóstico:</span> Z769</p></div></div><div class="sc-gswNZR QYcNE"><p class="Title">Medicamentos</p><div class="MedicamentoContent"><div class="MedicamentoPrescipto"><div class="LineaHeader"><p class="Subtitle">Rp/</p></div><div class="BodyMed"><div class="LineaDescripcion"><p>RIVOTRIL</p></div><div class="LineaDescripcion"><p>clonazepam</p></div><div class="LineaDescripcion"><p><span class="Tag">Presentación: </span>2 mg comp.x 60</p></div><div class="LineaDescripcion"><p><span class="Tag">Cantidad: </span>1</p></div><div class="LineaDescripcion"><p><span class="Tag">CUIR:</span> 00170023020100000000007110960002075254801</p></div></div><div class="GroupLineaDescripcion"><div class="LineaDescripcion"><p><span class="Tag">Código CIE-10 / Diagnóstico:</span>  -  /  - </p></div><div class="LineaDescripcion"><p><span class="Tag">Tratamiento prolongado:</span> No</p></div></div></div></div></div></div></div></div></div>
+</body>
+</html>
